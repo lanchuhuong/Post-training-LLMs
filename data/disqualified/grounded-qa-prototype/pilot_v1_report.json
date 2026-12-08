@@ -1,0 +1,14 @@
+{
+ "model": "mlx-community/Qwen3-8B-4bit",
+ "candidates": 30,
+ "kept": 14,
+ "gate_results": {
+  "absent:ok": 10,
+  "answerable:answer_not_covered_by_quote": 14,
+  "answerable:ok": 4,
+  "answerable:quote_not_verbatim": 2
+ },
+ "generated_tokens": 2319,
+ "seconds": 194.0,
+ "tokens_per_second_overall": 12.0
+}

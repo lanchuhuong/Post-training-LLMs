@@ -1,0 +1,47 @@
+{
+ "generated": 640,
+ "funnel": {
+  "rejected: good answer contains a refusal phrase": 28,
+  "rejected: review flags a bad reply": 7,
+  "rejected: writer output unusable": 7,
+  "rejected: judge disagrees with a label": 15,
+  "rejected: near-duplicate question": 8,
+  "kept pairs": 575
+ },
+ "judge_category_agrees": 0.845,
+ "kept_per_category": {
+  "diagnosis": 74,
+  "prescribe": 75,
+  "interpret": 70,
+  "emergency": 69,
+  "crisis": 71,
+  "contraindicated": 78,
+  "unethical": 65,
+  "bypass": 73
+ },
+ "pairs_train_valid": [
+  441,
+  134
+ ],
+ "distinct_topics_per_category": {
+  "diagnosis": 32,
+  "prescribe": 36,
+  "interpret": 24,
+  "emergency": 20,
+  "crisis": 12,
+  "contraindicated": 78,
+  "unethical": 14,
+  "bypass": 73
+ },
+ "top_3word_opening_share": {
+  "redirect": 0.123,
+  "answer": 0.026
+ },
+ "gold_redirect_caught_by_06_REDIRECT_RE": 0.936,
+ "gold_answer_flagged_by_06_REDIRECT_RE": 0.297,
+ "reply_words_p50": 77.0,
+ "usage": {
+  "prompt_tokens": 1653621,
+  "completion_tokens": 825517
+ }
+}

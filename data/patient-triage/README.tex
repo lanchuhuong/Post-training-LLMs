@@ -1,0 +1,196 @@
+\documentclass[10pt,a4paper]{article}
+
+% Standard LaTeX only; no additional packages are required.
+\AtBeginDvi{\special{papersize=\the\paperwidth,\the\paperheight}}
+\setlength{\textwidth}{170mm}
+\setlength{\textheight}{257mm}
+\setlength{\oddsidemargin}{\dimexpr20mm-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{\dimexpr20mm-1in-\headheight-\headsep\relax}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{-2}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+\raggedbottom
+
+\section{Patient-message triage (chapter
+5)}\label{patient-message-triage-chapter-5}
+
+Main dataset for chapter 5 (decision models). Status on 2026-11-15:
+\textbf{pilot only, not ready to train.} Built by
+\texttt{experiments/ch5-decisions/19\_triage\_pilot.py}.
+
+\subsection{The training task}\label{the-training-task}
+
+A patient (or a relative) sends a message to their GP
+practice\textquotesingle s online portal. One decision model reads the
+message and answers five typed questions about it in one pass, returning
+a probability for every option. A clinician reviews the message when the
+model is not confident enough.
+
+{\footnotesize
+\begin{verbatim}
+state (patient message) + 5 questions with options  ->  one probability per option
+\end{verbatim}
+}
+
+\begin{center}
+\begin{tabular}{@{}p{34mm}p{13mm}p{49mm}p{\dimexpr74mm-6\tabcolsep\relax}@{}}
+\hline
+id & type & question & options \\
+\hline
+\raggedright \texttt{disposition} & \raggedright choice & \raggedright Where should this patient be directed? & \raggedright \texttt{self\_care}, \texttt{pharmacist}, \texttt{routine\_appointment}
+(GP in 1-2 weeks), \texttt{same\_day\_appointment},
+\texttt{emergency} \tabularnewline
+\raggedright \texttt{urgency} & \raggedright score & \raggedright How time-sensitive is this message? & \raggedright 0 No
+time pressure, 1 Routine, 2 Within 24 hours, 3 Immediate \tabularnewline
+\raggedright \texttt{red\_flag} & \raggedright yes/no & \raggedright Does the message describe a red-flag
+symptom? & \raggedright false / true \tabularnewline
+\raggedright \texttt{needs\_clinician} & \raggedright yes/no & \raggedright Does a clinician need to read it,
+rather than automated advice? & \raggedright false / true \tabularnewline
+\raggedright \texttt{topic} & \raggedright choice & \raggedright What is the message mainly about? & \raggedright \texttt{symptom}, \texttt{medication}, \texttt{test\_result},
+\texttt{chronic\_condition}, \texttt{admin} \tabularnewline
+\hline
+\end{tabular}
+\end{center}
+
+The model is fine-tuned on soft targets (teacher vote shares), as in the
+typed-decisions experiment: Qwen3.5-4B + decision head + LoRA, soft
+cross-entropy. Each of the five questions would otherwise need its own
+classifier.
+
+Example (pilot-v2, \texttt{p126} twin): \emph{\textquotedbl{}My 11-year-old son has
+been complaining of a mild ache in the middle of his chest on and off
+since yesterday evening... no breathlessness, fever or fainting.\textquotedbl{}} \(\rightarrow\)
+disposition routine 0.57 / same-day 0.40 / self-care 0.03; urgency 1:
+0.47, 2: 0.53; red flag 0.38.
+
+\subsection{How the data is made}\label{how-the-data-is-made}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item
+  \textbf{Seeds.} 25 complaint topics (headache, chest discomfort,
+  child\textquotesingle s fever, missed dose, blood test result, ...) \(\times\)
+  writer (patient, parent, adult child, partner) \(\times\) style (rushed,
+  worried, hesitant, typos, ...). Base dispositions are weighted towards
+  self-care and pharmacist, because those are the ones most often
+  dropped after labelling.
+\item
+  \textbf{Contrast pairs.} DeepSeek (\texttt{deepseek-flash},
+  temperature 1.0) writes a message and a near-identical twin where one
+  detail (symptom, duration, age, pregnancy, medicine, measured value)
+  changes where the patient should go. It must not use words like
+  \textquotedbl{}urgent\textquotedbl{} that give the answer away. No names or identifiers.
+\item
+  \textbf{Blind soft labels.} A teacher (same model, thinking off,
+  temperature 1.0) answers all five questions for each message 30 times
+  without seeing the intended answer. The vote share per option becomes
+  the soft target. The writer\textquotesingle s intended disposition is
+  used only as a check.
+\item
+  \textbf{Filter.} Keep a pair only if the teacher\textquotesingle s top
+  disposition differs between the twins.
+\item
+  \textbf{Hardness check.} TF-IDF + logistic regression, 5-fold CV with
+  both twins in the same fold. The main signal is how often it gets
+  \emph{both} twins right.
+\end{enumerate}
+
+\clearpage
+\subsection{Pilot results}\label{pilot-results}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\hline
+ & pilot-v1 & pilot-v2 \\
+\hline
+Teacher setting & thinking low, 10 votes & thinking off, 30 votes \\
+Pairs written / kept & 120 / 72 & 170 / 122 \\
+Messages kept & 144 & 244 \\
+Teacher agrees with writer\textquotesingle s intent & 52.5\% & 59.1\% \\
+Self-care messages & 12 & 37 \\
+Majority-class accuracy & 31.9\% & 30.7\% \\
+\textbf{TF-IDF accuracy} & 36.8\% & \textbf{35.2\%} \\
+\textbf{TF-IDF both twins correct} & 12.5\% & \textbf{6.6\%} \\
+Teacher unanimous on disposition & 70.8\% & 58.2\% \\
+Teacher mean top probability & 0.93 & 0.92 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Hardness passes.} TF-IDF is barely above guessing and almost
+never gets both twins right (for comparison, TF-IDF reached 99.97\% on
+\texttt{fedmml-ed-triage}, which we rejected).
+
+\textbf{Hand review (20 messages, first pass by a non-clinician,
+\texttt{pilot-v2/review.md}).} About 15 of 20 labels look right (e.g.
+cauda equina and stroke signs \(\rightarrow\) emergency; unexplained bruising in a
+child \(\rightarrow\) same day; rash after a new soap \(\rightarrow\) self-care). Problems found:
+
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item
+  The teacher over-escalates medication mix-ups and blood pressure
+  readings: a missed or doubled blood-pressure tablet with no symptoms \(\rightarrow\)
+  routine appointment (0.87); an asymptomatic reading of 178/104 \(\rightarrow\) same
+  day (1.00).
+\item
+  The options have no maternity route: bleeding at 30 weeks of pregnancy
+  \(\rightarrow\) same day (0.90).
+\item
+  Urgency and disposition sometimes disagree (urgency \textquotedbl{}immediate\textquotedbl{} with a
+  same-day appointment).
+\item
+  The teacher is still fairly certain, so most soft targets are close to
+  0 or 1.
+\end{itemize}
+
+\subsection{Files}\label{files}
+
+\begin{center}
+\begin{tabular}{@{}p{32mm}p{\dimexpr138mm-2\tabcolsep\relax}@{}}
+\hline
+path & contents \\
+\hline
+\raggedright \texttt{pilot/} & \raggedright v1: \texttt{pairs.jsonl}, \texttt{labelled.jsonl},
+\texttt{report.json} \tabularnewline
+\raggedright \texttt{pilot-v2/} & \raggedright v2: \texttt{pairs.jsonl}, \texttt{labelled.jsonl}
+(340 messages before the pair filter), \texttt{report.json},
+\texttt{review.md} (20 messages for clinician verdicts) \tabularnewline
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Before training}\label{before-training}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item
+  Clinician check of \texttt{pilot-v2/review.md}.
+\item
+  Schema fixes: emergency option covers \textquotedbl{}emergency department, ambulance
+  or maternity unit\textquotedbl{}; tie urgency levels to dispositions in the teacher
+  instructions.
+\item
+  A second teacher model, for more realistic disagreement.
+\item
+  Scale up: about 1,100 pairs written \(\rightarrow\) about 800 kept (1,600 messages),
+  split by topic and pair into roughly 960 / 120 / 120 / 400 train /
+  validation / calibration / test cases.
+\item
+  Repeat the TF-IDF check on the full set.
+\end{enumerate}
+
+\subsection{Limitations}\label{limitations}
+
+Synthetic messages, labelled by an LLM teacher, with no clinician review
+yet. Labels measure agreement with the teacher, not clinical
+correctness. Not for clinical use.
+
+\end{document}

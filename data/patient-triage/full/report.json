@@ -1,0 +1,18 @@
+{
+  "pairs_labelled": 1150,
+  "pairs_kept_twins_differ": 768,
+  "teacher_agrees_with_intended": 0.567,
+  "messages": 1536,
+  "disposition_share": {
+    "self_care": 209,
+    "same_day_appointment": 451,
+    "pharmacist": 198,
+    "emergency": 340,
+    "routine_appointment": 338
+  },
+  "majority_class_accuracy": 0.294,
+  "tfidf_accuracy": 0.581,
+  "tfidf_both_twins_correct": 0.283,
+  "teacher_mean_top_prob": 0.926,
+  "teacher_unanimous_share": 0.643
+}

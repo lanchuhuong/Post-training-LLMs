@@ -1,0 +1,28 @@
+name: weekly-dependency-check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"  # Mondays 06:00 UTC
+  workflow_dispatch:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        deps: [locked, latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Upgrade to the newest releases
+        if: matrix.deps == 'latest'
+        run: uv lock --upgrade
+      - name: Install
+        run: uv sync --extra gpu
+      - name: Run tests
+        run: uv run pytest -v
+        env:
+          # Against the newest releases the notebook pins are expected to lag behind.
+          PTL_SKIP_PIN_CHECK: ${{ matrix.deps == 'latest' && '1' || '' }}

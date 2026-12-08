@@ -1,0 +1,23 @@
+{
+ "model": "deepseek-flash",
+ "effort": "low",
+ "asked": 1350,
+ "kept": 1350,
+ "teacher_accuracy_per_type": {
+  "age_at_onset": 1.0,
+  "condition_ever": 1.0,
+  "days_cond_to_med": 1.0,
+  "imm_count": 1.0,
+  "med_active": 1.0,
+  "med_reason": 1.0,
+  "obs_change": 1.0,
+  "obs_count_above": 1.0,
+  "obs_latest": 1.0
+ },
+ "mean_reasoning_words": 40,
+ "usage": {
+  "prompt_tokens": 1107820,
+  "completion_tokens": 123778
+ },
+ "wall_s": 181
+}

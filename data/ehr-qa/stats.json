@@ -1,0 +1,48 @@
+{
+ "train": {
+  "patients": 700,
+  "rows": 5912,
+  "per_qtype": {
+   "condition_ever": 700,
+   "med_active": 654,
+   "med_reason": 543,
+   "age_at_onset": 685,
+   "obs_latest": 698,
+   "obs_count_above": 698,
+   "obs_change": 698,
+   "days_cond_to_med": 536,
+   "imm_count": 700
+  }
+ },
+ "valid": {
+  "patients": 150,
+  "rows": 1270,
+  "per_qtype": {
+   "condition_ever": 150,
+   "med_active": 143,
+   "age_at_onset": 150,
+   "obs_latest": 150,
+   "obs_count_above": 150,
+   "obs_change": 150,
+   "imm_count": 150,
+   "med_reason": 115,
+   "days_cond_to_med": 112
+  }
+ },
+ "test": {
+  "patients": 150,
+  "rows": 1257,
+  "per_qtype": {
+   "condition_ever": 150,
+   "med_active": 140,
+   "age_at_onset": 146,
+   "obs_latest": 149,
+   "obs_count_above": 149,
+   "obs_change": 149,
+   "imm_count": 150,
+   "med_reason": 112,
+   "days_cond_to_med": 112
+  }
+ },
+ "record_date": "2020-04-28"
+}

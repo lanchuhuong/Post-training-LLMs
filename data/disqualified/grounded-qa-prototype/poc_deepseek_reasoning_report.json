@@ -1,0 +1,17 @@
+{
+ "model": "deepseek-flash",
+ "reasoning_effort": "low",
+ "targets": 10,
+ "rows": 10,
+ "kept": 8,
+ "few_shot_ids": [
+  "6_NINDS_QA/0000030/3",
+  "7_SeniorHealth_QA/0000035/5",
+  "3_GHR_QA/0000038/1"
+ ],
+ "usage": {
+  "prompt_tokens": 12533,
+  "completion_tokens": 8345,
+  "reasoning_tokens": 6593
+ }
+}

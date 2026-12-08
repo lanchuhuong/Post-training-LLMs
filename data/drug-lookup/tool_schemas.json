@@ -1,0 +1,65 @@
+{
+  "openFDA_drug_label": {
+    "name": "openFDA_drug_label",
+    "description": "Search the FDA drug label database for drug information including indications, warnings, contraindications, adverse reactions, and dosage.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "search": {
+          "type": "string",
+          "description": "Search query using openFDA syntax (e.g., 'openfda.brand_name:\"Tylenol\"')"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Maximum number of results to return (default: 5)",
+          "default": 5
+        }
+      },
+      "required": [
+        "search"
+      ]
+    }
+  },
+  "rxnorm_findRxcui": {
+    "name": "rxnorm_findRxcui",
+    "description": "Find the RxNorm Concept Unique Identifier (RxCUI) for a drug name. Use this to normalize drug names before other lookups.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Drug name to look up"
+        },
+        "search": {
+          "type": "integer",
+          "description": "Search type: 0=exact, 1=normalized, 2=exact or normalized",
+          "default": 1
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  "rxnorm_approximateTerm": {
+    "name": "rxnorm_approximateTerm",
+    "description": "Find drugs matching an approximate or misspelled term. Use when the exact drug name is unclear.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "term": {
+          "type": "string",
+          "description": "Search term (can include strength/form like 'zocor 10 mg')"
+        },
+        "maxEntries": {
+          "type": "integer",
+          "description": "Maximum results (1-100, default: 5)",
+          "default": 5
+        }
+      },
+      "required": [
+        "term"
+      ]
+    }
+  }
+}

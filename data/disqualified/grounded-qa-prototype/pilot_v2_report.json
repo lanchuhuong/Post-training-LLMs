@@ -1,0 +1,23 @@
+{
+ "model": "mlx-community/Qwen3-8B-4bit",
+ "candidates": 30,
+ "kept": 9,
+ "gate_results": {
+  "absent:absent_term_in_passage": 2,
+  "absent:model_says_answered": 2,
+  "absent:ok": 6,
+  "answerable:answer_not_covered_by_quote": 4,
+  "answerable:bad_sentences": 11,
+  "answerable:ok": 3,
+  "answerable:too_long": 2
+ },
+ "word_check_vs_model_check": {
+  "absent / words_ok / model_ok": 6,
+  "absent / words_ok / model_says_answered": 2,
+  "answerable / words_fail / model_yes": 4,
+  "answerable / words_ok / model_yes": 3
+ },
+ "generated_tokens": 1836,
+ "seconds": 209.1,
+ "tokens_per_second_overall": 8.8
+}

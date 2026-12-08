@@ -1,0 +1,153 @@
+{
+  "seed": 0,
+  "cross_payload_share": 0.25,
+  "payload_chars": 1500,
+  "train": {
+    "rows": 1610,
+    "by_label": {
+      "assign_code": 322,
+      "clarify": 322,
+      "answer_qa": 322,
+      "drug_lookup": 322,
+      "write_note": 322
+    },
+    "by_label_and_payload": {
+      "assign_code + clinical_note": 238,
+      "clarify + clinical_note": 71,
+      "answer_qa + ehr_record": 322,
+      "clarify + none": 105,
+      "drug_lookup + dialogue": 30,
+      "assign_code + ehr_record": 43,
+      "write_note + dialogue": 235,
+      "drug_lookup + none": 212,
+      "clarify + ehr_record": 76,
+      "clarify + dialogue": 70,
+      "assign_code + dialogue": 41,
+      "drug_lookup + clinical_note": 42,
+      "drug_lookup + ehr_record": 38,
+      "write_note + ehr_record": 39,
+      "write_note + clinical_note": 48
+    },
+    "unique_records": 823,
+    "source_records": {
+      "write_note": 153,
+      "assign_code": 2476,
+      "answer_qa": 925,
+      "drug_lookup": 227,
+      "clarify": 494
+    }
+  },
+  "calibration": {
+    "rows": 250,
+    "by_label": {
+      "assign_code": 50,
+      "write_note": 50,
+      "answer_qa": 50,
+      "drug_lookup": 50,
+      "clarify": 50
+    },
+    "by_label_and_payload": {
+      "assign_code + clinical_note": 35,
+      "assign_code + ehr_record": 8,
+      "write_note + dialogue": 37,
+      "answer_qa + ehr_record": 50,
+      "write_note + clinical_note": 9,
+      "drug_lookup + none": 38,
+      "clarify + clinical_note": 14,
+      "clarify + ehr_record": 7,
+      "clarify + none": 20,
+      "clarify + dialogue": 9,
+      "assign_code + dialogue": 7,
+      "drug_lookup + clinical_note": 4,
+      "drug_lookup + dialogue": 4,
+      "write_note + ehr_record": 4,
+      "drug_lookup + ehr_record": 4
+    },
+    "unique_records": 161,
+    "source_records": {
+      "write_note": 36,
+      "assign_code": 233,
+      "answer_qa": 207,
+      "drug_lookup": 74,
+      "clarify": 82
+    }
+  },
+  "policy": {
+    "rows": 230,
+    "by_label": {
+      "write_note": 46,
+      "answer_qa": 46,
+      "assign_code": 46,
+      "clarify": 46,
+      "drug_lookup": 46
+    },
+    "by_label_and_payload": {
+      "write_note + dialogue": 32,
+      "answer_qa + ehr_record": 46,
+      "assign_code + clinical_note": 37,
+      "clarify + none": 21,
+      "clarify + clinical_note": 7,
+      "clarify + dialogue": 8,
+      "drug_lookup + dialogue": 4,
+      "clarify + ehr_record": 10,
+      "drug_lookup + none": 33,
+      "drug_lookup + clinical_note": 6,
+      "assign_code + ehr_record": 4,
+      "assign_code + dialogue": 5,
+      "write_note + clinical_note": 9,
+      "write_note + ehr_record": 5,
+      "drug_lookup + ehr_record": 3
+    },
+    "unique_records": 146,
+    "source_records": {
+      "write_note": 36,
+      "assign_code": 505,
+      "answer_qa": 218,
+      "drug_lookup": 51,
+      "clarify": 129
+    }
+  },
+  "test": {
+    "rows": 490,
+    "by_label": {
+      "write_note": 98,
+      "clarify": 98,
+      "assign_code": 98,
+      "answer_qa": 98,
+      "drug_lookup": 98
+    },
+    "by_label_and_payload": {
+      "write_note + dialogue": 71,
+      "clarify + clinical_note": 20,
+      "assign_code + clinical_note": 69,
+      "answer_qa + ehr_record": 98,
+      "drug_lookup + ehr_record": 8,
+      "clarify + ehr_record": 19,
+      "clarify + none": 40,
+      "drug_lookup + none": 70,
+      "clarify + dialogue": 19,
+      "drug_lookup + clinical_note": 9,
+      "assign_code + dialogue": 14,
+      "write_note + clinical_note": 17,
+      "assign_code + ehr_record": 15,
+      "write_note + ehr_record": 10,
+      "drug_lookup + dialogue": 11
+    },
+    "unique_records": 241,
+    "source_records": {
+      "write_note": 39,
+      "assign_code": 457,
+      "answer_qa": 1270,
+      "drug_lookup": 132,
+      "clarify": 218
+    }
+  },
+  "group_overlap": {
+    "calibration&train": 0,
+    "calibration&policy": 0,
+    "calibration&test": 0,
+    "policy&train": 0,
+    "policy&test": 0,
+    "test&train": 0
+  }
+}

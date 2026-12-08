@@ -1,0 +1,59 @@
+You are a clinical assistant answering questions about a patient's electronic health record. Use only the record below. Put the final answer in <answer></answer> tags: yes or no for a yes/no question, the letter for a multiple-choice question, and a number without units for a numeric question.
+
+=== Patient record ===
+Record date: 2020-04-28
+Patient: female, born 1969-07-16
+
+Conditions:
+- Miscarriage in first trimester: onset 1989-12-27, active
+- Diabetes: onset 1997-09-24, active
+- Anemia (disorder): onset 1997-09-24, active
+- Hypertriglyceridemia (disorder): onset 2000-09-27, active
+- Metabolic syndrome X (disorder): onset 2000-09-27, active
+- Chronic kidney disease stage 1 (disorder): onset 2009-04-01, active
+- Diabetic renal disease (disorder): onset 2009-04-01, active
+- Normal pregnancy: onset 2011-10-12, resolved 2011-10-26
+- Blighted ovum: onset 2011-10-12, resolved 2011-10-26
+- Hyperlipidemia: onset 2013-08-14, active
+- Acute bronchitis (disorder): onset 2013-08-15, resolved 2013-08-29
+- Whiplash injury to neck: onset 2015-08-28, resolved 2015-09-18
+- Cystitis: onset 2017-07-04, resolved 2017-09-03
+- Viral sinusitis (disorder): onset 2018-09-02, resolved 2018-09-23
+- Polyp of colon: onset 2019-07-17, active
+
+Medications:
+- insulin human  isophane 70 UNT/ML / Regular Insulin  Human 30 UNT/ML Injectable Suspension [Humulin]: first prescribed 2009-07-22, active, reason: Diabetes
+- Acetaminophen 325 MG Oral Tablet: first prescribed 2013-08-15, stopped 2013-08-29, reason: Acute bronchitis (disorder)
+- Simvastatin 10 MG Oral Tablet: first prescribed 2013-09-04, active, reason: Hyperlipidemia
+- Seasonique 91 Day Pack: first prescribed 2014-01-11, stopped 2015-01-06
+- Levora 0.15/30 28 Day Pack: first prescribed 2015-01-06, stopped 2016-01-01
+- Naproxen sodium 220 MG Oral Tablet: first prescribed 2015-08-28, stopped 2015-09-18
+- Errin 28 Day Pack: first prescribed 2016-12-26, stopped 2017-12-21
+- Nitrofurantoin 5 MG/ML Oral Suspension: first prescribed 2017-08-20, stopped 2017-08-27, reason: Cystitis
+- Phenazopyridine hydrochloride 100 MG Oral Tablet: first prescribed 2017-08-20, stopped 2017-09-03, reason: Cystitis
+- NITROFURANTOIN  MACROCRYSTALS 50 MG Oral Capsule: first prescribed 2017-08-27, stopped 2017-09-03, reason: Cystitis
+- 1 ML medroxyPROGESTERone acetate 150 MG/ML Injection: first prescribed 2018-12-16, stopped 2019-12-11
+- Ibuprofen 200 MG Oral Tablet: first prescribed 2020-02-24, stopped 2020-03-16
+
+Immunizations:
+- 2011-08-03: Influenza seasonal injectable preservative free
+- 2012-08-08: Influenza seasonal injectable preservative free
+- 2013-08-14: Influenza seasonal injectable preservative free
+- 2014-08-20: Influenza seasonal injectable preservative free
+- 2015-08-12: Influenza seasonal injectable preservative free
+- 2016-02-10: Influenza seasonal injectable preservative free
+- 2017-02-01: Influenza seasonal injectable preservative free
+- 2018-01-31: Influenza seasonal injectable preservative free
+- 2019-01-23: Influenza seasonal injectable preservative free
+- 2019-07-24: zoster
+- 2020-01-22: Influenza seasonal injectable preservative free
+- 2020-01-22: zoster
+
+Observations:
+- Body mass index (kg/m2): 2019-07-03 30; 2019-08-21 30; 2019-09-18 30; 2019-10-23 30; 2020-02-19 30; 2020-04-22 30
+- Body weight (kg): 2019-07-03 89.2; 2019-08-21 89.2; 2019-09-18 89.2; 2019-10-23 89.2; 2020-02-19 89.2; 2020-04-22 89.2
+- Total cholesterol (mg/dL): 2019-08-21 207.8; 2019-09-03 204.4; 2019-09-18 227.7; 2019-10-23 220.8; 2020-02-19 218.6; 2020-04-22 213.2
+=== End of record ===
+
+Question: How old was the patient, in whole years, at the onset of whiplash injury to neck?
+Answer with a number.
